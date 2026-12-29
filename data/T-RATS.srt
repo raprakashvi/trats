@@ -1,0 +1,143 @@
+1
+00:00:01,550 --> 00:00:02,771
+We present T-RATS,
+
+2
+00:00:02,915 --> 00:00:05,459
+a framework for robotic laser
+thermal therapy.
+
+3
+00:00:08,200 --> 00:00:10,189
+Heat keeps spreading after the laser moves.
+
+4
+00:00:11,650 --> 00:00:15,346
+Controlled heating may therefore improve
+drug delivery near tumor margins.
+
+5
+00:00:17,700 --> 00:00:20,244
+The challenge is protecting
+the surrounding tissue.
+
+6
+00:00:22,600 --> 00:00:24,760
+Thermal imaging measures
+surface temperature,
+
+7
+00:00:25,075 --> 00:00:28,003
+while a robot-mounted laser
+delivers noncontact heating.
+
+8
+00:00:30,900 --> 00:00:32,292
+Here's the part we can't see.
+
+9
+00:00:32,540 --> 00:00:36,194
+Five millimeters below the surface, has
+the tissue received enough heat?
+
+10
+00:00:38,550 --> 00:00:41,009
+We use the camera readings to
+update a heat model.
+
+11
+00:00:41,451 --> 00:00:44,934
+As the robot scans, we adjust the
+laser power at each step.
+
+12
+00:00:46,500 --> 00:00:49,514
+To check the model, we heated a
+gel that changes color.
+
+13
+00:00:49,914 --> 00:00:51,306
+Then we sliced it open.
+
+14
+00:00:51,791 --> 00:00:53,140
+You can see where the color changes.
+
+15
+00:00:54,520 --> 00:00:56,942
+In cross section, the region we predicted
+
+16
+00:00:56,952 --> 00:00:58,515
+overlapped the one we measured,
+
+17
+00:00:58,616 --> 00:01:01,330
+with a Dice score of 84.6%.
+
+18
+00:01:02,640 --> 00:01:04,806
+We then tried three different target shapes
+
+19
+00:01:04,816 --> 00:01:07,147
+in porcine brain tissue, outside the body.
+
+20
+00:01:07,477 --> 00:01:09,424
+Each was five millimeters deep.
+
+21
+00:01:10,050 --> 00:01:11,101
+Look at the blue curve.
+
+22
+00:01:11,415 --> 00:01:14,599
+At 44 °C, we reached the prescribed dose
+
+23
+00:01:14,658 --> 00:01:16,007
+across most of the surface,
+
+24
+00:01:16,322 --> 00:01:18,098
+but in less than half the volume.
+
+25
+00:01:18,290 --> 00:01:20,712
+When we raised the set point to 48 °C
+
+26
+00:01:20,722 --> 00:01:21,816
+and the limit to 50 °C,
+
+27
+00:01:22,045 --> 00:01:25,058
+estimated coverage rose to 97.5%.
+
+28
+00:01:26,510 --> 00:01:29,780
+Across all three shapes,
+coverage was over 90%.
+
+29
+00:01:30,291 --> 00:01:31,513
+In one spot, though,
+
+30
+00:01:31,742 --> 00:01:34,585
+the temperature exceeded the limit
+by just over four degrees.
+
+31
+00:01:41,610 --> 00:01:42,319
+Thanks for listening.
+
+32
+00:01:42,634 --> 00:01:44,623
+If you’d like to know more, please ask us,
+
+33
+00:01:44,639 --> 00:01:46,074
+or visit the project website.
+
