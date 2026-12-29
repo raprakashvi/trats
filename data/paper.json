@@ -1,107 +1,178 @@
 {
-    "shortTitle": "See, Plan, Cut",
-    "venueLine": "IEEE ICRA • 2026",
-    "title": "See, Plan, Cut: MPC-Based Autonomous Volumetric Robotic Laser Surgery with OCT Guidance",
-    "subtitle": "Closed-loop volumetric laser resection with OCT guidance via sampling-based MPC.",
-    "doi": "10.48550/arXiv.2511.17777",
-    "lastUpdated": "2025-12-30",
-    "footerLeft": "© 2026 Brain Tool Lab • Duke University",
-  
-    "buttons": [
-      { "label": "Paper (arXiv)", "href": "https://arxiv.org/abs/2511.17777", "style": "primary" },
-      { "label": "PDF", "href": "data/See_Plan_Cut.pdf", "style": "secondary" },
-      { "label": "Video", "href": "https://www.youtube.com/watch?v=FnwhNJGcEeQ", "style": "secondary" },
-      { "label": "Code", "href": "https://github.com/raprakashvi/see_plan_cut", "style": "secondary" }
-    ],
-  
-    "tags": [
-      "Image-Guided Surgery",
-      "Optical Coherence Tomography",
-      "Laser Surgery",
-      "Medical Robotics",
-      "Autonomous Systems"
-    ],
-  
-    "affiliationsLine": "Mechanical Engineering & Materials Science. Neurosurgery. Duke University.",
-  
-    "teaser": {
-      "src": "assets/img/figures/System_Overview.png",
-      "alt": "See, Plan, Cut system overview",
-      "caption": "System overview: closed-loop robotic surgical workflow with OCT guidance."
+  "shortTitle": "T-RATS | Robotic Laser Thermal Therapy",
+  "title": "T-RATS: MPC for Subsurface Robotic Laser Thermal Therapy",
+  "venueLine": "Medical robotics · T-RATS",
+  "subtitle": "How can a robot deliver the prescribed thermal dose beneath the surface while limiting overheating? T-RATS uses surface temperature measurements to predict how heat will spread and adjust laser power as it scans.",
+  "authors": [
+    {
+      "name": "Vincent Y. Wang",
+      "affil": "Duke University",
+      "photo": "assets/authors/Vincent.jpg",
+      "links": [
+        "https://bridgeman.pratt.duke.edu/people/vincent-wang"
+      ],
+      "coFirst": true
     },
-  
-    "abstract": "Robotic laser systems offer the potential for submillimeter, non-contact, high-precision tissue resection, yet existing platforms lack volumetric planning and intraoperative feedback. We present RATS (Robot-Assisted Tissue Surgery), an intelligent opto-mechanical, OCT-guided robotic platform designed for autonomous volumetric soft tissue resection. RATS integrates macro-scale RGB-D imaging, micro-scale OCT, and a fiber-coupled surgical laser, calibrated through a multistage alignment pipeline. A super-Gaussian laser–tissue interaction model characterizes ablation crater morphology and a sampling-based MPC framework operates directly on OCT voxel data to generate constraint-aware resection trajectories with closed-loop feedback. With OCT, RATS detects subsurface structures and modifies the planner’s objective to preserve them, supporting clinically relevant scenarios in neurosurgery and complex soft tissue oncology.",
-  
-    "featuredFigure": {
-      "src": "assets/img/figures/RATS_Platform.png",
-      "alt": "RATS Platform",
-      "caption": "RATS platform overview."
+    {
+      "name": "Ravi Prakash",
+      "affil": "Duke University & Johns Hopkins University",
+      "photo": "assets/authors/Ravi.jpg",
+      "links": [
+        "https://raprakashvi.github.io/"
+      ],
+      "coFirst": true
     },
-  
-    "galleryFigures": [
-      { "src": "assets/img/figures/RATS_Platform.png", "alt": "RATS Platform", "caption": "RATS platform overview." },
-      { "src": "assets/img/figures/LTI_Model_Estimation.png", "alt": "LTI Model Estimation", "caption": "LTI model estimation." },
-      { "src": "assets/img/figures/Vol_Resection_Planner.png", "alt": "Volumetric Resection Planner", "caption": "Volumetric resection planner." }
-    ],
-  
-    "video": {
-    "youtubeId": "FnwhNJGcEeQ",
-    "title": "See, Plan, Cut"
+    {
+      "name": "Arpit Mishra",
+      "affil": "Duke University & IIT Kharagpur",
+      "photo": "assets/authors/Arpit.jpg",
+      "links": [
+        "https://scholars.duke.edu/person/Arpit.Mishra"
+      ]
     },
-
-  
-    "institutions": [
-      {
-        "name": "Brain Tool Lab",
-        "logoSrc": "assets/img/logo/BTL_out_gif.gif",
-        "href": "https://www.braintoollab.com/",
-        "position": "center-top"
-      },
-      {
-        "name": "Bridgeman Lab",
-        "logoSrc": "assets/img/logo/BridgemanLab.svg",
-        "href": "https://bridgeman.pratt.duke.edu/",
-        "position": "center-top"
-      },
-      {
-        "name": "EyeRIS Lab",
-        "logoSrc": "assets/img/logo/EyeRIS _Logo.png",
-        "href": "https://dukeeyecenter.duke.edu/profile/ryan-mcnabb",
-        "position": "center-top"
-      },
-      {
-        "name": "Duke Neurosurgery",
-        "logoSrc": "assets/img/logo/DUSOM_neurosurg.jpg",
-        "href": "https://neurosurgery.duke.edu/",
-        "position": "left-bottom"
-      },
-      {
-        "name": "Duke MEMS",
-        "logoSrc": "assets/img/logo/Duke_MEMS.jpeg",
-        "href": "https://mems.duke.edu/",
-        "position": "right-bottom"
-      },
-      {
-        "name": "Duke University",
-        "logoSrc": "assets/img/logo/duke.png",
-        "href": "https://www.duke.edu",
-        "position": "center-bottom"
-      }
-    ],
-  
-    "acknowledgements": "The authors wish to thank Aislinn Hurley and the members of the Brain Tool Lab for support and feedback.",
-  
-    "authors": [
-      { "name": "Ravi Prakash",        "affil": "Duke University", "photo": "assets/authors/Ravi.jpg",     "links": ["https://raprakashvi.github.io/"], "coFirst": true },
-      { "name": "Vincent Y. Wang",     "affil": "Duke University", "photo": "assets/authors/Vincent.jpg",  "links": ["https://bridgeman.pratt.duke.edu/people/vincent-wang"], "coFirst": true },
-      { "name": "Arpit Mishra",        "affil": "Duke University", "photo": "assets/authors/Arpit.jpg",    "links": ["https://scholar.google.com/citations?user=vEc9m44AAAAJ&hl=en"] },
-      { "name": "Devi Yuliarti",       "affil": "Duke University", "photo": "assets/authors/Devi.jpeg",     "links": [] },
-      { "name": "Pei Zhong",           "affil": "Duke University", "photo": "assets/authors/Pei.jpg",      "links": ["https://mems.duke.edu/people/pei-zhong/"] },
-      { "name": "Ryan P. McNabb",      "affil": "Duke University", "photo": "assets/authors/Ryan.jpg",     "links": ["https://dukeeyecenter.duke.edu/profile/ryan-mcnabb"] },
-      { "name": "Patrick J. Codd",     "affil": "Duke University", "photo": "assets/authors/Patrick.jpeg",  "links": ["https://www.braintoollab.com/"], "coAdvisor": true },
-      { "name": "Leila J. Bridgeman",  "affil": "Duke University", "photo": "assets/authors/Leila.jpg",    "links": ["https://bridgeman.pratt.duke.edu/"], "coAdvisor": true }
-    ],
-  
-    "bibtex": "@misc{prakash2025seeplancut,\n  title = {See, Plan, Cut: MPC-Based Autonomous Volumetric Robotic Laser Surgery with OCT Guidance},\n  author = {Prakash, Ravi and Wang, Vincent Y. and Mishra, Arpit and Yuliarti, Devi and Zhong, Pei and McNabb, Ryan P. and Codd, Patrick J. and Bridgeman, Leila J.},\n  year = {2025},\n  eprint = {2511.17777},\n  archivePrefix = {arXiv},\n  primaryClass = {cs.RO},\n  doi = {10.48550/arXiv.2511.17777}\n}"
-  }
-  
+    {
+      "name": "Pei Zhong",
+      "affil": "Duke University",
+      "photo": "assets/authors/Pei.jpg",
+      "links": [
+        "https://mems.duke.edu/people/pei-zhong/"
+      ]
+    },
+    {
+      "name": "Ryan P. McNabb",
+      "affil": "Duke University",
+      "photo": "assets/authors/Ryan.jpg",
+      "links": [
+        "https://dukeeyecenter.duke.edu/profile/ryan-mcnabb"
+      ]
+    },
+    {
+      "name": "Loris Fichera",
+      "affil": "Worcester Polytechnic Institute",
+      "photo": "assets/authors/Loris.jpg",
+      "links": [
+        "https://users.wpi.edu/~lfichera/"
+      ]
+    },
+    {
+      "name": "Patrick J. Codd",
+      "affil": "Duke University",
+      "photo": "assets/authors/Patrick.jpeg",
+      "links": [
+        "https://surgery.duke.edu/profile/patrick-james-codd"
+      ],
+      "coAdvisor": true
+    },
+    {
+      "name": "Leila J. Bridgeman",
+      "affil": "Duke University",
+      "photo": "assets/authors/Leila.jpg",
+      "links": [
+        "https://mems.duke.edu/people/leila-bridgeman/"
+      ],
+      "coAdvisor": true
+    }
+  ],
+  "buttons": [
+    {
+      "label": "Watch the demo (1:52)",
+      "href": "#video"
+    },
+    {
+      "label": "Read the paper (PDF)",
+      "href": "data/Thermal_RATS.pdf",
+      "style": "secondary"
+    },
+    {
+      "label": "Code",
+      "href": "https://github.com/vyw2/t-rats-thermal-control",
+      "style": "secondary"
+    }
+  ],
+  "tags": [
+    "Laser thermal therapy",
+    "Model predictive control"
+  ],
+  "affiliationsLine": "Duke University · Johns Hopkins University · IIT Kharagpur · Worcester Polytechnic Institute",
+  "teaser": {
+    "src": "assets/img/figures/robot.png",
+    "alt": "Robot, thermal camera and heat model",
+    "caption": "The robot adjusts laser power as it scans. Each control step takes 131 ms on a consumer GPU."
+  },
+  "abstract": "In oncology, thermal therapy improves drug delivery to tumors when a prescribed thermal dose is delivered throughout the target volume while limiting collateral damage to surrounding healthy tissue. Robotically controlled lasers can heat small, precisely placed spots across a large workspace, but heat keeps spreading after actuation and dose accumulates below the observable surface, so consistent volumetric dosing is hard to achieve by hand. We present thermal robot-assisted tissue surgery (T-RATS), which combines a robotic laser platform, thermal sensing, and model predictive control (MPC) to deliver a cumulative thermal dose across a target tissue volume while enforcing spatially varying temperature limits. A finite-element heat-diffusion model predicts future temperatures, and a steady-state Kalman filter corrects the model’s volumetric estimate with thermal images of the surface. Each control step takes 131 ms on a consumer GPU. Efficacy of the system was demonstrated in simulation, on a thermally responsive tissue phantom, and on ex vivo porcine brain tissue. In phantom tissue, the predicted depth of thermal penetration matched coagulation boundaries in sectioned samples with a Dice score of 84.6%, and filtering reduced the error at withheld surface nodes by up to 57% relative to open-loop prediction. In ex vivo porcine brain, T-RATS delivered 0.5 cumulative equivalent minutes at 43 °C (CEM43) to 90.5–97.5% of three target volumes, exceeding the temperature limits by a mean of at most 0.74 °C over the violated region.",
+  "featuredFigure": {
+    "src": "assets/img/figures/dose.png",
+    "alt": "Laser scanning porcine brain tissue and thermal dose maps",
+    "caption": "The camera measures surface temperature (left maps). The model estimates how far heat travels into ex vivo porcine brain tissue (right maps)."
+  },
+  "galleryFigures": [
+    {
+      "src": "assets/img/figures/dose.png",
+      "alt": "Laser scanning porcine brain tissue and thermal dose maps",
+      "caption": "The camera measures surface temperature (left maps). The model estimates how far heat travels into ex vivo porcine brain tissue (right maps)."
+    },
+    {
+      "src": "assets/img/figures/depth.png",
+      "alt": "Dose coverage versus depth at two temperature settings",
+      "caption": "At a 44 °C set point, coverage falls sharply with depth. Raising the set point to 48 °C and the limit to 50 °C improves coverage but increases peak temperature overshoot."
+    },
+    {
+      "src": "assets/img/figures/control.png",
+      "alt": "Feedback diagram for T-RATS",
+      "caption": "A Kalman filter updates the heat model from camera measurements. Model predictive control then chooses the next laser power."
+    }
+  ],
+  "video": {
+    "youtubeId": "dddJ5RytPEw",
+    "src": "data/T-RATS.mp4",
+    "captions": "data/T-RATS.vtt",
+    "poster": "assets/img/thumbnail.jpg"
+  },
+  "footerLeft": "T-RATS",
+  "lastUpdated": "2026-12-29",
+  "bibtex": "@unpublished{wang2026trats,\n  author = {Wang, Vincent Y. and Prakash, Ravi and Mishra, Arpit and\n            Zhong, Pei and McNabb, Ryan P. and Fichera, Loris and\n            Codd, Patrick J. and Bridgeman, L. J.},\n  title  = {{T-RATS}: {MPC} for Subsurface Robotic Laser Thermal Therapy},\n  year   = {2026},\n  note   = {Manuscript},\n  url    = {https://raprakashvi.github.io/trats/}\n}",
+  "labs": [
+    {
+      "name": "Brain Tool Lab",
+      "logoSrc": "assets/img/logo/BTL_out_gif.gif",
+      "href": "https://www.braintoollab.com/"
+    },
+    {
+      "name": "Bridgeman Lab",
+      "logoSrc": "assets/img/logo/BridgemanLab.svg",
+      "href": "https://bridgeman.pratt.duke.edu/"
+    },
+    {
+      "name": "EyeRIS Lab",
+      "logoSrc": "assets/img/logo/EyeRIS _Logo.png",
+      "href": "https://dukeeyecenter.duke.edu/research/laboratory-research/laboratory-leaders/kuo-and-mcnabb-laboratory"
+    },
+    {
+      "name": "COMET Lab",
+      "logoSrc": "assets/img/logo/comet.png",
+      "href": "https://comet-lab.github.io/"
+    }
+  ],
+  "universities": [
+    {
+      "name": "Duke University",
+      "logoSrc": "assets/img/logo/duke.png",
+      "href": "https://www.duke.edu"
+    },
+    {
+      "name": "Johns Hopkins University",
+      "logoSrc": "assets/img/logo/jhu.svg",
+      "href": "https://www.jhu.edu/"
+    },
+    {
+      "name": "IIT Kharagpur",
+      "logoSrc": "assets/img/logo/iit.png",
+      "href": "https://www.iitkgp.ac.in/"
+    },
+    {
+      "name": "Worcester Polytechnic Institute",
+      "logoSrc": "assets/img/logo/wpi.svg",
+      "href": "https://www.wpi.edu/"
+    }
+  ]
+}

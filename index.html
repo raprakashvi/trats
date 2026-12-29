@@ -3,13 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>See, Plan, Cut</title>
-  <meta name="description" content="Paper website: See, Plan, Cut — MPC-Based Autonomous Volumetric Robotic Laser Surgery with OCT Guidance." />
-
-  <meta property="og:title" content="See, Plan, Cut" />
-  <meta property="og:description" content="MPC-Based Autonomous Volumetric Robotic Laser Surgery with OCT Guidance" />
+  <title>T-RATS | Robotic Laser Thermal Therapy</title>
+  <meta name="description" content="How can a robot control thermal dose below the surface using only surface temperature measurements? Watch the T-RATS laser experiment and explore the paper and code." />
+  <meta property="og:title" content="T-RATS | Robotic Laser Thermal Therapy" />
+  <meta property="og:description" content="T-RATS predicts how heat spreads and adjusts laser power using feedback from a thermal camera." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/img/teaser.jpg" />
+  <meta property="og:image" content="https://raprakashvi.github.io/trats/assets/img/thumbnail.jpg" />
 
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
@@ -17,13 +16,12 @@
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="#top">See·Plan·Cut</a>
+      <a class="brand" href="#top">T-RATS</a>
       <nav class="nav">
-        <a href="#overview">Overview</a>
         <a href="#video">Video</a>
+        <a href="#overview">Abstract</a>
         <a href="#media">Figures</a>
         <a href="#team">Team</a>
-        <a href="#ack">Acknowledgements</a>
         <a href="#bibtex">BibTeX</a>
       </nav>
     </div>
@@ -33,8 +31,8 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="kicker" id="paper-venue">arXiv</div>
-          <h1 id="paper-title">See, Plan, Cut</h1>
+          <div class="kicker" id="paper-venue">Medical robotics</div>
+          <h1 id="paper-title">T-RATS: MPC for Subsurface Robotic Laser Thermal Therapy</h1>
           <p class="subtitle" id="paper-subtitle"></p>
 
           <div class="authors" id="author-list"></div>
@@ -47,9 +45,26 @@
         </div>
 
         <figure class="teaser">
-          <img id="teaser-img" src="assets/img/teaser.jpg" alt="Teaser figure" />
+          <img id="teaser-img" src="assets/img/figures/robot.png" alt="Teaser figure" />
           <figcaption id="teaser-caption"></figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section id="video" class="section">
+      <div class="container">
+        <h2>How can a robot control heat it can’t see?</h2>
+        <p class="prose">At 0:50, we slice open a gel that changes color when heated. The cross section lets us check the robot’s prediction.</p>
+        <div class="video-wrap" id="video-wrap" style="display:none;">
+          <div class="ratio-16x9">
+            <button class="video-thumb" id="video-thumb" type="button" aria-label="Play video">
+              <img id="video-thumb-img" alt="" loading="lazy" />
+              <div class="video-play">Play</div>
+            </button>
+            <iframe id="video-embed" title="T-RATS demo" allow="autoplay; fullscreen" style="display:none;"></iframe>
+          </div>
+        </div>
+        <p class="prose">In ex vivo porcine brain tissue, estimated dose coverage ranged from 90.5% to 97.5% across three target shapes. The largest local temperature overshoot was 4.15 °C.</p>
       </div>
     </section>
 
@@ -60,38 +75,13 @@
       </div>
     </section>
 
-    <section id="video" class="section">
-      <div class="container">
-        <h2>Video</h2>
-        <div class="video-wrap" id="video-wrap" style="display:none;">
-          <div class="ratio-16x9">
-            <!-- Thumbnail button (shown first) -->
-            <button class="video-thumb" id="video-thumb" type="button" aria-label="Play video">
-              <img id="video-thumb-img" src="" alt="Video thumbnail" loading="lazy" />
-              <div class="video-play">Play</div>
-            </button>
-
-            <!-- Iframe (loaded only after click) -->
-            <iframe
-              id="video-embed"
-              src=""
-              title="Video"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-              style="display:none;"
-            ></iframe>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section id="media" class="section">
       <div class="container">
         <h2>Figures</h2>
 
         <!-- One large featured figure -->
         <figure class="featured-figure">
-          <img id="featured-img" src="assets/img/figures/fig1.jpg" alt="Featured figure" />
+          <img id="featured-img" src="assets/img/figures/dose.png" alt="Featured figure" />
           <figcaption id="featured-caption"></figcaption>
         </figure>
 
@@ -110,19 +100,11 @@
       </div>
     </section>
 
-    <section id="ack" class="section">
+    <section id="affiliations" class="section">
       <div class="container">
-        <h2>Acknowledgements</h2>
-
-        <div class="card ack-card">
-          <p class="prose" id="ack-text"></p>
-        </div>
-      </div>
-    </section>
-
-    <section id="logos" class="section">
-      <div class="container">
-        <div class="logos-row" id="logos-row"></div>
+        <h2>Labs and universities</h2>
+        <div class="logos-grid" id="labs"></div>
+        <div class="logos-grid" id="universities"></div>
       </div>
     </section>
 
@@ -143,8 +125,8 @@
       <div class="container">
         <h2>Contact</h2>
         <p class="prose">
-          For questions, please feel free to contact 
-          <a href="mailto:ravi.prakash@duke.edu" style="color: var(--accent);">Ravi Prakash</a>.
+          <a href="mailto:vincent.y.wang@duke.edu">Vincent Y. Wang</a> and
+          <a href="mailto:ravi.prakash@jhu.edu">Ravi Prakash</a>.
         </p>
       </div>
     </section>

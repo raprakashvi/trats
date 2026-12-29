@@ -1,10 +1,24 @@
-function setupYouTubeThumbnailPlayer(video) {
+function setupVideoPlayer(video) {
     const wrap = el("video-wrap");
     const thumbBtn = el("video-thumb");
     const thumbImg = el("video-thumb-img");
     const iframe = el("video-embed");
   
-    if (!video || !video.youtubeId) return;
+    if (!video?.youtubeId && video?.src) {
+      const player = document.createElement("video");
+      player.controls = true;
+      player.playsInline = true;
+      player.preload = "metadata";
+      player.poster = video.poster;
+      player.src = video.src;
+      const track = document.createElement("track");
+      Object.assign(track, {kind: "captions", label: "English", srclang: "en", src: video.captions});
+      player.appendChild(track);
+      wrap.replaceChildren(player);
+      wrap.style.display = "block";
+      return;
+    }
+    if (!video?.youtubeId) return;
   
     // Extract YouTube ID from URL or use as-is if already just an ID
     let id = video.youtubeId.trim();
@@ -15,13 +29,14 @@ function setupYouTubeThumbnailPlayer(video) {
     
     wrap.style.display = "block";
   
-    // Try maxres thumbnail, fallback to hqdefault if maxres missing
-    const maxres = `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
-    const hq = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
-  
-    thumbImg.src = maxres;
-    thumbImg.onerror = () => { thumbImg.src = hq; };
-  
+    thumbImg.src = video.poster || `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+    const watchLink = makeButton({
+      label: "Watch on YouTube ↗",
+      href: `https://youtu.be/${id}`,
+      style: "secondary"
+    });
+    wrap.appendChild(watchLink);
+
     thumbBtn.addEventListener("click", () => {
       thumbBtn.style.display = "none";
       iframe.style.display = "block";
@@ -46,7 +61,7 @@ async function loadPaper() {
     const a = document.createElement("a");
     a.className = style === "secondary" ? "btn secondary" : "btn";
     a.href = href;
-    a.target = "_blank";
+    if (!href.startsWith("#")) a.target = "_blank";
     a.rel = "noopener";
     a.textContent = label;
     return a;
@@ -110,41 +125,17 @@ async function loadPaper() {
   function renderPeople(container, authors) {
     container.innerHTML = "";
     (authors || []).forEach(a => {
-      const card = document.createElement("div");
+      const card = document.createElement("a");
       card.className = "person";
-      // Handle links - can be strings (URLs) or objects with href/label
-      const links = (a.links || []).map(l => {
-        if (typeof l === 'string') {
-          // If it's just a URL string, don't show it in the links section (name is already clickable)
-          return '';
-        } else {
-          // If it's an object with href and label
-          return `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`;
-        }
-      }).filter(l => l !== '').join("");
-      
-      let nameDisplay = a.name;
-      if (a.coFirst) {
-        nameDisplay = `${a.name}<sup style="color: var(--accent);">*</sup>`;
-      } else if (a.coAdvisor) {
-        nameDisplay = `${a.name}<sup style="color: var(--accent);">†</sup>`;
-      }
-      
-      // Make name clickable if link exists (handles both string URLs and objects)
-      let nameHTML = nameDisplay;
-      if (a.links && a.links.length > 0 && a.links[0]) {
-        const linkUrl = typeof a.links[0] === 'string' ? a.links[0] : a.links[0].href;
-        if (linkUrl) {
-          nameHTML = `<a href="${linkUrl}" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">${nameDisplay}</a>`;
-        }
-      }
-      
+      card.href = a.links[0];
+      card.target = "_blank";
+      card.rel = "noopener";
+      const mark = a.coFirst ? "*" : a.coAdvisor ? "†" : "";
       card.innerHTML = `
-        <img src="${a.photo || "assets/authors/placeholder.jpg"}" alt="${a.name}" loading="lazy" onerror="this.src='assets/authors/placeholder.jpg'; this.onerror=null;" />
+        <img src="${a.photo}" alt="" loading="lazy" />
         <div>
-          <div class="name">${nameHTML}</div>
-          <div class="meta">${a.affil || ""}</div>
-          ${links ? `<div class="links">${links}</div>` : ''}
+          <div class="name">${a.name}<sup>${mark}</sup></div>
+          <div class="meta">${a.affil}</div>
         </div>
       `;
       container.appendChild(card);
@@ -295,103 +286,22 @@ async function loadPaper() {
   }
   
   function renderLogos(container, institutions) {
-    container.innerHTML = "";
-    
-    // Helper function to create logo HTML with SVG color handling
-    function createLogoHTML(inst) {
-      if (inst.logoSrc.endsWith('.svg')) {
-        // Duke Blue color filter for SVG: #00539B
-        return `<img src="${inst.logoSrc}" alt="${inst.name} logo" loading="lazy" style="filter: brightness(0) saturate(100%) invert(15%) sepia(95%) saturate(5000%) hue-rotate(195deg) brightness(0.6) contrast(1.2);" />`;
-      } else {
-        return `<img src="${inst.logoSrc}" alt="${inst.name} logo" loading="lazy" />`;
-      }
+    for (const inst of institutions) {
+      const link = document.createElement("a");
+      link.className = "logo-card";
+      link.href = inst.href;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.title = inst.name;
+      const img = document.createElement("img");
+      img.src = inst.logoSrc;
+      img.alt = inst.name;
+      img.loading = "lazy";
+      link.appendChild(img);
+      container.appendChild(link);
     }
-    
-    // Group by position
-    const grouped = {
-      "center-top": [],
-      "left-bottom": [],
-      "right-bottom": [],
-      "center-bottom": []
-    };
-    
-    (institutions || []).forEach(inst => {
-      const pos = inst.position || "center-top";
-      if (grouped[pos]) {
-        grouped[pos].push(inst);
-      }
-    });
-    
-    // Helper function for consistent logo rendering - just logos, no pills
-    function renderLogoCard(inst) {
-      const a = document.createElement(inst.href ? "a" : "div");
-      a.className = "logo-card";
-      a.title = inst.name; // Show name on hover
-      if (inst.href) {
-        a.href = inst.href;
-        a.target = "_blank";
-        a.rel = "noopener";
-      }
-      // Larger logos for specific labs, no text labels
-      const isLargeLogo = inst.name.includes("Neurosurgery") || 
-                         inst.name.includes("Brain Tool Lab") || 
-                         inst.name.includes("Bridgeman Lab") ||
-                         inst.name.includes("EyeRIS Lab");
-      const logoHeight = isLargeLogo ? "120px" : "100px";
-      const logoMaxWidth = isLargeLogo ? "180px" : "150px";
-      
-      const logoImg = inst.logoSrc.endsWith('.svg') 
-        ? `<img src="${inst.logoSrc}" alt="${inst.name} logo" loading="lazy" style="filter: brightness(0) saturate(100%) invert(15%) sepia(95%) saturate(5000%) hue-rotate(195deg) brightness(0.6) contrast(1.2); height: ${logoHeight}; width: auto; max-width: ${logoMaxWidth}; object-fit: contain;" />`
-        : `<img src="${inst.logoSrc}" alt="${inst.name} logo" loading="lazy" style="height: ${logoHeight}; width: auto; max-width: ${logoMaxWidth}; object-fit: contain;" />`;
-      a.innerHTML = logoImg;
-      return a;
-    }
-    
-    // Create grid layout
-    const grid = document.createElement("div");
-    grid.className = "logos-grid";
-    grid.style.cssText = "display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0;";
-    
-    // Top row: center labs
-    const topRow = document.createElement("div");
-    topRow.style.cssText = "grid-column: 1 / -1; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; align-items: center;";
-    grouped["center-top"].forEach(inst => {
-      topRow.appendChild(renderLogoCard(inst));
-    });
-    grid.appendChild(topRow);
-    
-    // Bottom row: left, center, right
-    const bottomRow = document.createElement("div");
-    bottomRow.style.cssText = "grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; align-items: center;";
-    
-    // Left
-    const leftCol = document.createElement("div");
-    leftCol.style.cssText = "display: flex; justify-content: flex-start;";
-    grouped["left-bottom"].forEach(inst => {
-      leftCol.appendChild(renderLogoCard(inst));
-    });
-    bottomRow.appendChild(leftCol);
-    
-    // Center
-    const centerCol = document.createElement("div");
-    centerCol.style.cssText = "display: flex; justify-content: center;";
-    grouped["center-bottom"].forEach(inst => {
-      centerCol.appendChild(renderLogoCard(inst));
-    });
-    bottomRow.appendChild(centerCol);
-    
-    // Right
-    const rightCol = document.createElement("div");
-    rightCol.style.cssText = "display: flex; justify-content: flex-end;";
-    grouped["right-bottom"].forEach(inst => {
-      rightCol.appendChild(renderLogoCard(inst));
-    });
-    bottomRow.appendChild(rightCol);
-    
-    grid.appendChild(bottomRow);
-    container.appendChild(grid);
   }
-  
+
   (async function main(){
     const p = await loadPaper();
   
@@ -413,22 +323,20 @@ async function loadPaper() {
   
     el("teaser-img").src = p.teaser?.src || "assets/img/teaser.jpg";
     el("teaser-img").alt = p.teaser?.alt || "Teaser";
-    // Hide caption for teaser
-    const teaserCaption = el("teaser-caption");
-    if (teaserCaption) teaserCaption.style.display = "none";
+    safeText(el("teaser-caption"), p.teaser.caption);
   
     safeText(el("paper-abstract"), p.abstract);
   
     renderFeaturedAndStrip(p.featuredFigure, p.galleryFigures);
   
-    setupYouTubeThumbnailPlayer(p.video);
+    setupVideoPlayer(p.video);
 
   
     renderPeople(el("people-grid"), p.authors);
+    renderLogos(el("labs"), p.labs);
+    renderLogos(el("universities"), p.universities);
   
-    safeText(el("ack-text"), p.acknowledgements || "");
-    
-    renderLogos(el("logos-row"), p.institutions);
+
   
     safeText(el("doi-line"), p.doi ? `DOI: ${p.doi}` : "");
     safeText(el("bibtex-block"), p.bibtex);
