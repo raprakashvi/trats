@@ -3,7 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>T-RATS | Robotic Laser Thermal Therapy</title>
+  <title>T-RATS: MPC for Subsurface Robotic Laser Thermal Therapy</title>
+  <link rel="canonical" href="https://raprakashvi.github.io/trats/" />
+  <meta name="citation_title" content="T-RATS: MPC for Subsurface Robotic Laser Thermal Therapy" />
+  <meta name="citation_author" content="Vincent Y. Wang" />
+  <meta name="citation_author" content="Ravi Prakash" />
+  <meta name="citation_author" content="Arpit Mishra" />
+  <meta name="citation_author" content="Pei Zhong" />
+  <meta name="citation_author" content="Ryan P. McNabb" />
+  <meta name="citation_author" content="Loris Fichera" />
+  <meta name="citation_author" content="Patrick J. Codd" />
+  <meta name="citation_author" content="Leila J. Bridgeman" />
+  <meta name="citation_publication_date" content="2026" />
+  <meta name="citation_pdf_url" content="https://raprakashvi.github.io/trats/T-RATS.pdf" />
   <meta name="description" content="How can a robot control thermal dose below the surface using only surface temperature measurements? Watch the T-RATS laser experiment and explore the paper and code." />
   <meta property="og:title" content="T-RATS | Robotic Laser Thermal Therapy" />
   <meta property="og:description" content="T-RATS predicts how heat spreads and adjusts laser power using feedback from a thermal camera." />
@@ -31,13 +43,13 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="kicker" id="paper-venue">Medical robotics</div>
+          <div class="kicker" id="paper-venue">Medical robotics · Under review · 2026</div>
           <h1 id="paper-title">T-RATS: MPC for Subsurface Robotic Laser Thermal Therapy</h1>
           <p class="subtitle" id="paper-subtitle"></p>
 
-          <div class="authors" id="author-list"></div>
+          <div class="authors" id="author-list">Vincent Y. Wang, Ravi Prakash, Arpit Mishra, Pei Zhong, Ryan P. McNabb, Loris Fichera, Patrick J. Codd, Leila J. Bridgeman</div>
 
-          <div class="cta-row" id="cta-row"></div>
+          <div class="cta-row" id="cta-row"><a class="btn" href="T-RATS.pdf">Read the paper (PDF)</a></div>
 
           <div class="tags-row" id="tags-row"></div>
 
@@ -71,7 +83,8 @@
     <section id="overview" class="section">
       <div class="container">
         <h2>Abstract</h2>
-        <p class="prose" id="paper-abstract"></p>
+        <p class="prose" id="paper-abstract">In oncology, thermal therapy improves drug delivery to tumors when a prescribed thermal dose is delivered throughout the target volume while limiting collateral damage to surrounding healthy tissue. Robotically controlled lasers can heat small, precisely placed spots across a large workspace, but heat keeps spreading after actuation and dose accumulates below the observable surface, so consistent volumetric dosing is hard to achieve by hand. We present thermal robot-assisted tissue surgery (T-RATS), which combines a robotic laser platform, thermal sensing, and model predictive control (MPC) to deliver a cumulative thermal dose across a target tissue volume while enforcing spatially varying temperature limits. A finite-element heat-diffusion model predicts future temperatures, and a steady-state Kalman filter corrects the model’s volumetric estimate with thermal images of the surface. Each control step takes 131 ms on a consumer GPU. Efficacy of the system was demonstrated in simulation, on a thermally responsive tissue phantom, and on ex vivo porcine brain tissue. In phantom tissue, the predicted depth of thermal penetration matched coagulation boundaries in sectioned samples with a Dice score of 84.6%, and filtering reduced the error at withheld surface nodes by up to 57% relative to open-loop prediction. In ex vivo porcine brain, T-RATS delivered 0.5 cumulative equivalent minutes at 43 °C (CEM43) to 90.5–97.5% of three target volumes, exceeding the temperature limits by a mean of at most 0.74 °C over the violated region.</p>
+        <p class="prose"><a href="T-RATS.pdf">PDF (4.7 MB)</a> · <a href="data/Thermal_RATS.pdf">Full-resolution PDF</a></p>
       </div>
     </section>
 

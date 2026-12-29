@@ -1,7 +1,7 @@
 {
   "shortTitle": "T-RATS | Robotic Laser Thermal Therapy",
   "title": "T-RATS: MPC for Subsurface Robotic Laser Thermal Therapy",
-  "venueLine": "Medical robotics · T-RATS",
+  "venueLine": "Medical robotics · Under review · 2026",
   "subtitle": "How can a robot deliver the prescribed thermal dose beneath the surface while limiting overheating? T-RATS uses surface temperature measurements to predict how heat will spread and adjust laser power as it scans.",
   "authors": [
     {
@@ -80,7 +80,7 @@
     },
     {
       "label": "Read the paper (PDF)",
-      "href": "data/Thermal_RATS.pdf",
+      "href": "T-RATS.pdf",
       "style": "secondary"
     },
     {
@@ -130,7 +130,7 @@
   },
   "footerLeft": "T-RATS",
   "lastUpdated": "2026-12-29",
-  "bibtex": "@unpublished{wang2026trats,\n  author = {Wang, Vincent Y. and Prakash, Ravi and Mishra, Arpit and\n            Zhong, Pei and McNabb, Ryan P. and Fichera, Loris and\n            Codd, Patrick J. and Bridgeman, L. J.},\n  title  = {{T-RATS}: {MPC} for Subsurface Robotic Laser Thermal Therapy},\n  year   = {2026},\n  note   = {Manuscript},\n  url    = {https://raprakashvi.github.io/trats/}\n}",
+  "bibtex": "@unpublished{wang2026trats,\n  author = {Wang, Vincent Y. and Prakash, Ravi and Mishra, Arpit and\n            Zhong, Pei and McNabb, Ryan P. and Fichera, Loris and\n            Codd, Patrick J. and Bridgeman, L. J.},\n  title  = {{T-RATS}: {MPC} for Subsurface Robotic Laser Thermal Therapy},\n  year   = {2026},\n  note   = {Manuscript under review},\n  url    = {https://raprakashvi.github.io/trats/}\n}",
   "labs": [
     {
       "name": "Brain Tool Lab",
