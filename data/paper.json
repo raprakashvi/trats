@@ -84,6 +84,11 @@
       "style": "secondary"
     },
     {
+      "label": "arXiv",
+      "href": "https://arxiv.org/abs/2612.46046",
+      "style": "secondary"
+    },
+    {
       "label": "Code",
       "href": "https://github.com/vyw2/t-rats-thermal-control",
       "style": "secondary"
@@ -129,8 +134,8 @@
     "poster": "assets/img/thumbnail.jpg"
   },
   "footerLeft": "T-RATS",
-  "lastUpdated": "2026-12-29",
-  "bibtex": "@unpublished{wang2026trats,\n  author = {Wang, Vincent Y. and Prakash, Ravi and Mishra, Arpit and\n            Zhong, Pei and McNabb, Ryan P. and Fichera, Loris and\n            Codd, Patrick J. and Bridgeman, L. J.},\n  title  = {{T-RATS}: {MPC} for Subsurface Robotic Laser Thermal Therapy},\n  year   = {2026},\n  note   = {Manuscript under review},\n  url    = {https://raprakashvi.github.io/trats/}\n}",
+  "lastUpdated": "2026-12-30",
+  "bibtex": "@misc{wang2026trats,\n  author = {Wang, Vincent Y. and Prakash, Ravi and Mishra, Arpit and\n            Zhong, Pei and McNabb, Ryan P. and Fichera, Loris and\n            Codd, Patrick J. and Bridgeman, L. J.},\n  title  = {{T-RATS}: {MPC} for Subsurface Robotic Laser Thermal Therapy},\n  year   = {2026},\n  eprint = {2612.46046},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.RO},\n  url    = {https://arxiv.org/abs/2612.46046}\n}",
   "labs": [
     {
       "name": "Brain Tool Lab",
